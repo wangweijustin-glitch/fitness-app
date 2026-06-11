@@ -127,76 +127,108 @@ const WD = ['周日','周一','周二','周三','周四','周五','周六'];
 function uid(){ return 'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 
 const DEFAULT_PLAN = {
-  version: 'v3 五练版',
+  version: 'v3.0 五练 · 24/7 FITNESS',
   days: [
-    { id:'d1', weekday:1, name:'第1天 · 下肢力量',
-      warmup:['开合跳 30秒','臀桥 ×15','弓步转体 每侧×5','猫驼式 ×8','腿摆动 每侧×10'],
+    { id:'d1', weekday:1, name:'DAY 01 · 下肢力量 + 髋爆发',
+      warmup:[
+        '深蹲激活 10次 — 双脚肩宽，慢下慢上蹲至平行，激活股四头肌和臀部',
+        '9090转髋 8次/侧 — 坐姿双腿90度，前腿内旋下压再外旋抬起，打开髋关节',
+        '臀桥 10次 — 仰卧屈膝，臀抬至肩髋膝直线，顶端夹臀1秒，激活后链',
+        '早安式体前屈 10次 — 双手抱头，髋向后推，感受腘绳肌拉伸，唤醒RDL模式',
+        '深蹲跳 5次 — 轻轻跳起，落地缓冲，唤醒爆发力神经系统'],
       exercises:[
-        {id:'d1e1', name:'杠铃深蹲', sets:4, reps:'6–8', weight:'80kg', loc:'深蹲架', tips:'杠放上斜方肌，髋膝同时下蹲，膝盖顺脚尖方向；蹲到大腿与地面平行以下；膝盖不要内扣。'},
-        {id:'d1e2', name:'罗马尼亚硬拉 RDL', sets:4, reps:'8–10', weight:'60kg', loc:'杠铃区', tips:'膝盖保持微屈不下蹲，髋向后推，杠贴大腿滑下；背全程挺平，下到腘绳肌明显拉伸即可，髋发力顶回。'},
-        {id:'d1e3', name:'保加利亚分腿蹲', sets:3, reps:'8–10/侧', weight:'12kg×2', loc:'哑铃区+凳', tips:'后脚搭凳，前腿垂直下蹲，上身正直；前膝对准脚尖。'},
-        {id:'d1e4', name:'单腿臀推', sets:3, reps:'10/侧', weight:'自重', loc:'平凳', tips:'上背靠凳，单腿顶髋到身体水平，顶峰夹臀，下巴微收。'},
-        {id:'d1e5', name:'站姿提踵', sets:3, reps:'15', weight:'20kg', loc:'史密斯/提踵机', tips:'底部充分下沉拉伸，踮到最高停1秒，慢放，做满幅度。'},
-        {id:'d1e6', name:'Pallof 抗旋转', sets:3, reps:'12/侧', weight:'10kg', loc:'绳索机', tips:'侧对绳索，双手推出至胸前，抵抗被转动的力，停2秒收回。'}
+        {id:'d1e1', name:'杠铃深蹲【主项】', sets:4, reps:'5–6', weight:'80kg', loc:'深蹲架', tips:'全脚掌发力，膝顺脚尖。'},
+        {id:'d1e2', name:'罗马尼亚硬拉 RDL', sets:4, reps:'8–10', weight:'20kg(空杠)', loc:'初学空杠', tips:'膝盖微屈固定，髋向后推。先用空杠练2周，每周+5–10kg。'},
+        {id:'d1e3', name:'保加利亚分腿蹲', sets:3, reps:'8–10/腿', weight:'徒手', loc:'第1周徒手', tips:'后脚放凳上，前腿发力。第1周徒手，第2周+5kg哑铃。'},
+        {id:'d1e4', name:'壶铃摆荡 / 深蹲跳【爆发】', sets:4, reps:'12–15', weight:'16kg', loc:'壶铃/自由区', tips:'髋爆发！手臂只抓握。没壶铃：单手握哑铃一端做摆荡或深蹲跳。'},
+        {id:'d1e5', name:'悬垂举腿', sets:3, reps:'10–12', weight:'自重', loc:'引体架', tips:'骨盆后倾启动，不甩荡。'}
       ],
-      cardio:'练后：20分钟坡度快走（坡度8–12，速度5–6）+ 下肢拉伸 5 分钟。今天不跑步。' },
-    { id:'d2', weekday:3, name:'第2天 · 上肢推 + 爆发',
-      warmup:['肩绕环 前后各×10','弹力带肩外旋 ×15','俯卧撑 ×10','胸椎旋转 每侧×5','开合跳 30秒'],
+      cardio:'练后有氧：坡度走 20分钟 · 坡度12–15% · 速度4.5–5.5km/h · 约150–200kcal。',
+      stretch:'练后拉伸：婴儿式30秒 → 股四头30秒/腿 → 腘绳肌30秒/腿 → 臀肌鸽子式30秒/腿 → 髋屈肌30秒/腿。' },
+    { id:'d2', weekday:3, name:'DAY 02 · 上肢推 + 抗旋核心',
+      warmup:[
+        '弹力带肩外旋 12次/侧 — 肘贴身体90度，向外旋转，激活肩袖肌群',
+        '俯卧撑肩胛收紧 10次 — 俯卧撑起始位，只做肩胛下沉后缩，激活前锯肌',
+        '死虫式 8次/侧 — 仰卧对侧手脚伸展，腰椎始终贴地，唤醒核心',
+        '弹力带面拉 12次 — 拉向面部，肘抬高，激活肩后束保护肩关节',
+        'Pallof轻重量激活 10次/侧 — 很轻重量跪姿Pallof，预热抗旋转模式'],
       exercises:[
-        {id:'d2e1', name:'杠铃卧推', sets:4, reps:'5–8', weight:'80kg', loc:'卧推架', tips:'肩胛收紧下沉"焊"在凳上，双脚踩实；杠下放到乳头连线，肘约45–75°，别外张到90°。'},
-        {id:'d2e2', name:'借力推举 Push Press', sets:4, reps:'6', weight:'40kg', loc:'深蹲架', tips:'杠放锁骨位，微屈膝快速蹬伸借力把杠推过头；顶端杠在脚掌中段正上方；夹臀防腰部后仰。'},
-        {id:'d2e3', name:'双杠臂屈伸', sets:3, reps:'8–12', weight:'自重', loc:'双杠', tips:'身体略前倾练胸，下放到大臂与地面平行；肩不适别下太深。轻松完成就负重。'},
-        {id:'d2e4', name:'T型俯卧撑', sets:3, reps:'8/侧', weight:'自重', loc:'垫上', tips:'俯卧撑起后单臂撑地、身体侧转成T字；核心全程绷紧，抗旋转。'},
-        {id:'d2e5', name:'药球砸地', sets:4, reps:'10', weight:'8kg', loc:'功能区', tips:'高举过头全力砸向地面，全身发力，捡起重复；爆发动作，组间休息60–90秒。'},
-        {id:'d2e6', name:'死虫式', sets:3, reps:'10/侧', weight:'自重', loc:'垫上', tips:'仰卧，下背贴地，对侧手脚缓慢伸展再收回；腰不能离地。'}
+        {id:'d2e1', name:'杠铃卧推【主项】', sets:4, reps:'5–6', weight:'80kg', loc:'卧推架', tips:'肩胛收紧，触胸即起。'},
+        {id:'d2e2', name:'站姿杠铃推举【爆发】', sets:4, reps:'6–8', weight:'40kg', loc:'深蹲架', tips:'核心绷紧防后仰。40kg起步。'},
+        {id:'d2e3', name:'双杠臂屈伸', sets:3, reps:'8–12', weight:'自重', loc:'双杠架', tips:'前倾练胸，直立练三头。肩不适别下太深。'},
+        {id:'d2e4', name:'上斜哑铃卧推', sets:3, reps:'8–10', weight:'单边18kg', loc:'可调凳+哑铃', tips:'凳30度，下放胸侧有拉伸。'},
+        {id:'d2e5', name:'Pallof Press 抗旋转【抗旋】', sets:3, reps:'10/侧', weight:'轻', loc:'先做跪姿', tips:'推出时躯干抵抗旋转力。先跪姿2周，再进阶站姿。替代：死虫式+侧平板。'}
       ],
-      cardio:'练后：20分钟坡度快走 + 上肢拉伸。今天不跑步。' },
-    { id:'d3', weekday:5, name:'第3天 · 后链 + 拉',
-      warmup:['臀桥 ×15','超人式 ×10','弹力带划船 ×15','髋铰链空杆练习 ×10','开合跳 30秒'],
+      cardio:'练后有氧：坡度走 20分钟 · 坡度12–15% · 速度4.5–5.5km/h · 约150–200kcal。',
+      stretch:'练后拉伸：胸部30秒 → 肩后束30秒/侧 → 背阔肌30秒/侧 → 三头30秒/臂 → 门框胸肩30秒/侧。' },
+    { id:'d3', weekday:5, name:'DAY 03 · 下肢拉 + 全身爆发',
+      warmup:[
+        '早安式体前屈 10次 — 双手抱头，髋向后推，感受腘绳肌拉伸，唤醒硬拉模式',
+        '9090转髋 8次/侧 — 坐姿双腿90度，前腿内旋下压再外旋抬起，打开髋关节',
+        '单腿臀桥 8次/腿 — 单腿抬起做臀桥，激活臀部+唤醒单腿稳定模式',
+        '弓步转体 6次/侧 — 大弓步，双手向前腿侧转体，开髋+开胸椎',
+        '自重箭步蹲 8次/腿 — 慢下慢上，唤醒箭步蹲模式，激活腿部'],
       exercises:[
-        {id:'d3e1', name:'杠铃硬拉', sets:4, reps:'5', weight:'80kg', loc:'杠铃区', tips:'杠压脚掌中段贴近小腿；背全程挺直，核心绷紧，蹬地把杠"推离"地面，髋肩同时起；站直夹臀不过度后仰。'},
-        {id:'d3e2', name:'引体向上', sets:4, reps:'力竭(6–10)', weight:'自重', loc:'单杠', tips:'死悬开始，先沉肩收肩胛再拉，下巴过杠，控制慢放做满全程；轻松过10次就负重。'},
-        {id:'d3e3', name:'单腿RDL', sets:3, reps:'8/侧', weight:'12kg', loc:'哑铃区', tips:'单腿站立髋向后折，后腿与上身成一条线；先用轻重量学平衡。'},
-        {id:'d3e4', name:'杠铃臀推', sets:3, reps:'10–12', weight:'60kg', loc:'平凳+杠铃', tips:'上背靠凳杠压髋部（垫好），顶髋到身体水平，顶峰夹臀2秒。'},
-        {id:'d3e5', name:'单臂哑铃划船', sets:3, reps:'8–10/侧', weight:'22kg', loc:'哑铃区+凳', tips:'一手一膝撑凳背挺平，拉向髋部夹背慢放，不耸肩。'},
-        {id:'d3e6', name:'面拉 Face Pull', sets:3, reps:'12–15', weight:'15kg', loc:'绳索机', tips:'绳索调到脸的高度，往脸方向拉，肘抬高，到位外旋夹肩后束。'},
-        {id:'d3e7', name:'悬垂举腿', sets:3, reps:'12', weight:'自重', loc:'单杠', tips:'慢起慢落，靠骨盆后倾卷起抬腿，别靠摆动借力。'}
+        {id:'d3e1', name:'传统硬拉【主项】', sets:4, reps:'5', weight:'80kg', loc:'深蹲架', tips:'从地面启动！杠贴腿，伸髋夹臀，不要后仰过度。'},
+        {id:'d3e2', name:'负重箭步蹲行走', sets:3, reps:'20米/腿', weight:'单手12kg', loc:'哑铃', tips:'大步迈出，前膝对准脚尖。'},
+        {id:'d3e3', name:'单腿罗马尼亚硬拉【单侧】', sets:3, reps:'8–10/腿', weight:'徒手', loc:'第1周徒手', tips:'髋部摆正不旋转。第1周徒手扶墙，感受站立腿腘绳肌拉伸。'},
+        {id:'d3e4', name:'杠铃臀推', sets:3, reps:'10–12', weight:'60kg', loc:'杠铃+平板凳', tips:'上背靠凳，顶峰夹臀。'},
+        {id:'d3e5', name:'提腹机卷腹', sets:3, reps:'12–15', weight:'夹4kg球', loc:'提腹机', tips:'骨盆后倾启动（卷尾骨）抬腿，不是弯腰。'}
       ],
-      cardio:'练后：20分钟坡度快走 + 后链拉伸。下背负荷大的一天，注意动作质量。' },
-    { id:'d4', weekday:6, name:'第4天 · 全身爆发 + 体能',
-      warmup:['开合跳 45秒','髋铰链徒手摆动 ×15','弓步跳 ×10','肩绕环 ×10','高抬腿 30秒'],
+      cardio:'练后有氧：快走 10–15分钟 · 坡度8–10% · 速度5.0–6.0km/h（不跑，保护恢复）· 约100–150kcal。',
+      stretch:'练后拉伸：腘绳肌30秒/腿 → 臀肌鸽子式30秒/腿 → 股四头30秒/腿 → 髋屈肌30秒/腿 → 小腿30秒/腿。' },
+    { id:'d4', weekday:6, name:'DAY 04 · 上肢拉 + 代谢 Finisher',
+      warmup:[
+        '弹力带面拉 12次 — 拉向面部，外旋，激活肩后束和背部',
+        '俯卧撑肩胛收紧 10次 — 俯卧撑起始位，只做肩胛下沉后缩，激活前锯肌',
+        '死虫式 8次/侧 — 唤醒核心，准备波比跳代谢环节',
+        '弹力带划船 12次 — 双脚踩弹力带，双手拉向腹部，激活背阔肌',
+        '原地高抬腿 20秒 — 快速高抬腿跑，提升心率，准备代谢Finisher'],
       exercises:[
-        {id:'d4e1', name:'壶铃摆荡', sets:4, reps:'12', weight:'24kg', loc:'功能区', tips:'髋的爆发不是手臂抬！壶铃后勾后猛地伸髋夹臀甩到胸高，手臂放松只是"挂"着；背挺直。'},
-        {id:'d4e2', name:'跳箱', sets:4, reps:'5', weight:'低箱起', loc:'跳箱', tips:'摆臂蹬地跳上箱，轻落全脚掌；务必走下来，不要跳下来！从低箱开始。'},
-        {id:'d4e3', name:'土耳其起立', sets:3, reps:'3/侧', weight:'8kg', loc:'垫上', tips:'技术动作，先用轻壶铃逐步分解学习；眼睛全程看壶铃，每一步停稳再走下一步。'},
-        {id:'d4e4', name:'战绳', sets:4, reps:'30秒', weight:'—', loc:'功能区', tips:'微蹲核心绷紧，双臂交替/同时甩波浪，保持节奏到时间结束。'},
-        {id:'d4e5', name:'单边手提行走 Suitcase Carry', sets:3, reps:'20米/侧', weight:'24kg', loc:'哑铃区', tips:'单手提重物走直线，身体不许向一侧倾——抗侧屈核心。'},
-        {id:'d4e6', name:'波比跳', sets:3, reps:'10', weight:'自重', loc:'空地', tips:'俯卧撑+跳起连贯完成，保持节奏，落地缓冲。'}
+        {id:'d4e1', name:'引体向上【主项】', sets:4, reps:'力竭', weight:'自重', loc:'引体架', tips:'先沉肩再拉，下放至手臂伸直。'},
+        {id:'d4e2', name:'杠铃俯身划船', sets:4, reps:'8–10', weight:'50kg', loc:'杠铃', tips:'屈髋45度，背挺平，肘往后顶。'},
+        {id:'d4e3', name:'坐姿划船机', sets:3, reps:'10–12', weight:'50kg', loc:'坐姿划船机', tips:'拉向腹部不是胸部，顶峰夹肩胛1秒。'},
+        {id:'d4e4', name:'面拉 + 反向飞鸟【黄金组合】', sets:3, reps:'各15', weight:'轻/40kg', loc:'龙门架+蝴蝶机', tips:'面拉龙门架、飞鸟蝴蝶机；面拉顶端外旋（拇指向后）。'},
+        {id:'d4e5', name:'波比跳 / 登山者【代谢】', sets:3, reps:'30秒', weight:'自重', loc:'自由区', tips:'腰不塌，落地缓冲；膝盖不适改登山者。'}
       ],
-      cardio:'练后：充分全身拉伸。今天动作强度高，不再加有氧。' },
-    { id:'d5', weekday:0, name:'第5天 · 综合 / 弹性日',
-      warmup:['开合跳 30秒','猫驼式 ×8','弓步转体 每侧×5','肩绕环 ×10','臀桥 ×12'],
+      cardio:'练后有氧：坡度走 20分钟，或 5公里（建议逐步移到休息日空腹）· A:180/B:400kcal。',
+      stretch:'练后拉伸：背阔肌30秒/侧 → 肩后束30秒/侧 → 胸部30秒 → 三头30秒/臂 → 门框胸肩30秒/侧。' },
+    { id:'d5', weekday:0, name:'DAY 05 · 全身功能 + 代谢',
+      banner:'第1–4周不做 Day5（只做 D1–D4），第5周起加入。某周疲劳就把 Day5 改为休息。不练大重量，中等重量功能性+代谢。',
+      warmup:[
+        '世界最伟大拉伸 4次/侧 — 弓步→肘触地→转体→后腿伸直，一个动作覆盖全身',
+        '高脚杯深蹲(轻) 8次 — 12–16kg哑铃，慢下慢上，激活腿部+核心',
+        '壶铃摆荡(轻) 10次 — 12–16kg，专注髋爆发感觉',
+        '弹力带肩外旋 10次/侧 — 激活肩袖，准备推举和弯举',
+        '死虫式 6次/侧 — 唤醒核心'],
       exercises:[
-        {id:'d5e1', name:'高脚杯深蹲', sets:3, reps:'10', weight:'24kg', loc:'哑铃/壶铃区', tips:'壶铃抱胸前，肘在膝内侧下蹲，上身直立。'},
-        {id:'d5e2', name:'单臂哑铃推举', sets:3, reps:'8/侧', weight:'16kg', loc:'哑铃区', tips:'单手持铃在肩，核心绷紧防侧倾，直线推过头。'},
-        {id:'d5e3', name:'单臂哑铃划船', sets:3, reps:'8/侧', weight:'22kg', loc:'哑铃区+凳', tips:'背挺平拉向髋部，夹背慢放。'},
-        {id:'d5e4', name:'农夫行走', sets:3, reps:'20米', weight:'24kg×2', loc:'哑铃区', tips:'站直挺胸核心绷紧，稳步走不晃。'},
-        {id:'d5e5', name:'平板支撑', sets:3, reps:'45秒', weight:'自重', loc:'垫上', tips:'头—臀—脚跟一条直线，别塌腰别撅臀。'}
+        {id:'d5e1', name:'高脚杯深蹲 + 推举【替代TGU】', sets:3, reps:'8–10', weight:'20–24kg', loc:'自由区', tips:'深蹲后站起一气呵成推过头顶。'},
+        {id:'d5e2', name:'壶铃摆荡【爆发】', sets:4, reps:'15', weight:'16–24kg', loc:'壶铃区', tips:'髋爆发！手臂只抓握。'},
+        {id:'d5e3', name:'农夫行走', sets:3, reps:'40米', weight:'单手20–30kg', loc:'哑铃', tips:'想象腹部戴束腰，全程收紧核心，小步快走。'},
+        {id:'d5e4', name:'面拉 + 外旋', sets:3, reps:'15', weight:'轻', loc:'龙门架', tips:'拉向面部，肘抬高，外旋夹后束。'},
+        {id:'d5e5', name:'牧师凳弯举 + 绳索下压【超级组】', sets:3, reps:'10/12', weight:'20/15kg', loc:'超级组', tips:'超级组！弯举做完立刻做下压，不休息。'},
+        {id:'d5e6', name:'波比跳 / 登山者【代谢】', sets:3, reps:'30秒', weight:'自重', loc:'自由区', tips:'核心收紧；膝盖不适改登山者。'}
       ],
-      cardio:'⚠️ 弹性日：前4周建议休息不练；第5周起体力好再加入。感觉疲劳就改成纯拉伸/活动度。' }
+      cardio:'一般不需额外有氧。如想加：坡度走10–15分钟 · 10–12% · 5km/h · 80–120kcal。',
+      stretch:'练后拉伸：全身拉伸 — 股四头+腘绳肌+臀肌+胸部+背部+肩部，各20秒。' }
   ],
-  restNote:'休息日（周二/周四）：早晨空腹慢跑 5 公里，或完全休息。',
+  restNote:'休息日（周二/周四）：休息或空腹有氧——5公里逐步移到休息日早晨空腹。',
   coachTips:[
-    '热量缺口靠近 500 这一端，别为追缺口饿着练；蛋白质每天 160–180g。',
-    '主项每次 +2.5–5kg 递进，卡住就停在当前重量打磨动作质量。',
-    '第 4–5 周安排一周减载（重量减约 40%）。',
-    '判断吃没吃够：深蹲/硬拉/卧推重量明显下滑或总没精神 = 吃太少。',
-    '线条最终靠体脂：目标从 20–25% 降到 15% 左右。'
+    '选重：以"能标准完成目标次数"为准，动作质量优先。',
+    '递进：同一动作连续2周轻松完成 → 加重；复合动作每次 +2.5–5kg 更现实，别长期 +5–10kg。',
+    '饮食：蛋白质 160–180g/天 · 碳水训练前后各40–50g · 总热量 2000–2200kcal · 缺口靠近 500 这一端更稳，睡 7–8 小时。',
+    '第 4 或第 5 周安排一个减载周（重量减约40%或组数减半），后半程进步更好、降低受伤风险。',
+    '判断吃够没：若主项重量明显下滑或长期没精神 = 吃太少，把热量加回来。减脂期"保住力量"即成功。'
   ]
 };
 
 /* ================= 状态 ================= */
 let plan = loadJSON('ftapp_plan', null) || JSON.parse(JSON.stringify(DEFAULT_PLAN));
+// 计划版本升级：默认计划更新后，自动替换旧版（用户改过的版本号不变，不受影响；打卡记录保留）
+if (plan.version !== DEFAULT_PLAN.version) {
+  plan = JSON.parse(JSON.stringify(DEFAULT_PLAN));
+  localStorage.setItem('ftapp_plan', JSON.stringify(plan));
+}
 let logs = loadJSON('ftapp_logs', {});   // { '2026-06-11': {dayId, sets:{exId:[bool..]}, warm:[bool..], done:true, ts} }
 let view = 'today';
 let todaySel = null;      // 手动选择的训练日 id
@@ -267,6 +299,8 @@ function rToday(){
     <div class="sub" style="margin:4px 0 0">${hitSets}/${totSets} 组完成</div>
   </div>`;
 
+  if(day.banner) h += `<div class="note warn" style="margin-bottom:11px">⚑ ${esc(day.banner)}</div>`;
+
   // 热身
   h += `<div class="card"><b>🔥 今日热身（5分钟）</b>`;
   day.warmup.forEach((w,i)=>{
@@ -298,8 +332,8 @@ function rToday(){
     </div>`;
   });
 
-  // 有氧
-  h += `<div class="card"><b>🏃 练后安排</b><div class="note ${day.cardio.includes('⚠️')?'warn':''}">${esc(day.cardio)}</div></div>`;
+  // 有氧 + 拉伸
+  h += `<div class="card"><b>🏃 练后安排</b><div class="note">${esc(day.cardio)}</div>${day.stretch?`<div class="note">🧘 ${esc(day.stretch)}</div>`:''}</div>`;
 
   // 打卡按钮
   h += l.done
@@ -336,8 +370,12 @@ function rPlan(){
       h += `</select>
         <label class="f">热身（每行一项）</label>
         <textarea rows="4" onchange="day_('${day.id}').warmup=this.value.split('\\n').map(s=>s.trim()).filter(Boolean);savePlan()">${esc(day.warmup.join('\n'))}</textarea>
-        <label class="f">练后安排</label>
+        <label class="f">练后有氧</label>
         <textarea rows="2" onchange="day_('${day.id}').cardio=this.value;savePlan()">${esc(day.cardio)}</textarea>
+        <label class="f">练后拉伸</label>
+        <textarea rows="2" onchange="day_('${day.id}').stretch=this.value;savePlan()">${esc(day.stretch||'')}</textarea>
+        <label class="f">特别提示横幅（可留空）</label>
+        <textarea rows="2" onchange="day_('${day.id}').banner=this.value.trim();savePlan()">${esc(day.banner||'')}</textarea>
         <div class="secT">动作列表</div>`;
       day.exercises.forEach((ex,idx)=>{
         if(editExId===ex.id){
