@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="功能性训练">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>功能性训练 · 五练手册</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#181c24; --card2:#1f2430; --line:#2a3040;
+    --text:#e8ebf0; --muted:#8b93a5; --accent:#4ade80; --accent2:#22c55e;
+    --orange:#fb923c; --blue:#60a5fa; --red:#f87171;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px; line-height:1.5;}
+  body{padding-bottom:72px; min-height:100vh;}
+  .wrap{max-width:560px; margin:0 auto; padding:14px;}
+  h1{font-size:18px; margin:4px 0 2px;}
+  .sub{color:var(--muted); font-size:12.5px; margin-bottom:12px;}
+
+  /* bottom nav */
+  .nav{position:fixed; bottom:0; left:0; right:0; background:#13161d; border-top:1px solid var(--line);
+    display:flex; z-index:50; padding-bottom:env(safe-area-inset-bottom);}
+  .nav button{flex:1; background:none; border:none; color:var(--muted); font-size:11px;
+    padding:8px 0 9px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px;}
+  .nav button .ico{font-size:19px; line-height:1;}
+  .nav button.on{color:var(--accent);}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px 14px; margin-bottom:11px;}
+  .row{display:flex; align-items:center; gap:8px;}
+  .grow{flex:1;}
+  .pill{display:inline-block; background:var(--card2); border:1px solid var(--line); color:var(--muted);
+    border-radius:999px; padding:1px 9px; font-size:11.5px;}
+  .pill.green{color:var(--accent); border-color:#2c5f3f;}
+  .pill.orange{color:var(--orange); border-color:#6b4322;}
+
+  /* progress */
+  .prog{height:7px; background:var(--card2); border-radius:99px; overflow:hidden; margin:8px 0 2px;}
+  .prog>div{height:100%; background:linear-gradient(90deg,#22c55e,#4ade80); border-radius:99px; transition:width .25s;}
+
+  /* exercise card */
+  .ex{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 13px; margin-bottom:10px;}
+  .ex.done{border-color:#2c5f3f;}
+  .ex .name{font-weight:600; font-size:15px;}
+  .ex .meta{color:var(--muted); font-size:12.5px; margin-top:1px;}
+  .dots{display:flex; gap:9px; margin-top:10px; flex-wrap:wrap;}
+  .dot{width:34px; height:34px; border-radius:50%; border:2px solid #3a4254; background:var(--card2);
+    color:var(--muted); font-size:13px; display:flex; align-items:center; justify-content:center; cursor:pointer; user-select:none;}
+  .dot.on{background:var(--accent2); border-color:var(--accent2); color:#06220f; font-weight:700;}
+  .wt{width:74px; background:var(--card2); border:1px solid var(--line); border-radius:9px; color:var(--text);
+    padding:6px 8px; font-size:14px; text-align:center;}
+  .wt::placeholder{color:#5a6275;}
+  .tipbtn{background:none; border:none; color:var(--blue); font-size:12.5px; cursor:pointer; padding:4px 0 0;}
+  .tips{display:none; color:var(--muted); font-size:13px; background:var(--card2); border-radius:10px; padding:9px 11px; margin-top:8px; white-space:pre-wrap;}
+  .tips.show{display:block;}
+
+  button.big{width:100%; background:var(--accent2); color:#06220f; border:none; border-radius:13px;
+    padding:13px; font-size:16px; font-weight:700; cursor:pointer; margin-top:6px;}
+  button.big:disabled{background:#2a3040; color:var(--muted);}
+  button.ghost{background:var(--card2); color:var(--text); border:1px solid var(--line); border-radius:10px;
+    padding:8px 13px; font-size:13.5px; cursor:pointer;}
+  button.danger{color:var(--red); border-color:#5b2c2c;}
+  button.mini{background:var(--card2); color:var(--muted); border:1px solid var(--line); border-radius:8px;
+    padding:4px 9px; font-size:12.5px; cursor:pointer;}
+  select,input[type=text],input[type=number],textarea{background:var(--card2); border:1px solid var(--line);
+    border-radius:9px; color:var(--text); padding:7px 9px; font-size:14px; font-family:inherit;}
+  textarea{width:100%; resize:vertical;}
+  label.f{display:block; color:var(--muted); font-size:12px; margin:8px 0 3px;}
+
+  /* warmup */
+  .chk{display:flex; align-items:center; gap:9px; padding:5px 0; cursor:pointer;}
+  .chk .box{width:20px; height:20px; border-radius:6px; border:2px solid #3a4254; flex:none;
+    display:flex; align-items:center; justify-content:center; font-size:13px; color:#06220f;}
+  .chk.on .box{background:var(--accent2); border-color:var(--accent2);}
+  .chk.on span{color:var(--muted); text-decoration:line-through;}
+
+  /* calendar */
+  .cal{display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin-top:10px;}
+  .cal .hd{color:var(--muted); font-size:11px; text-align:center; padding:2px 0;}
+  .cal .d{aspect-ratio:1; border-radius:10px; background:var(--card2); display:flex; flex-direction:column;
+    align-items:center; justify-content:center; font-size:12.5px; color:var(--muted); position:relative;}
+  .cal .d.blank{background:none;}
+  .cal .d.today{outline:2px solid var(--blue);}
+  .cal .d.hit{background:#1d3b29; color:var(--accent); font-weight:700;}
+  .cal .d .tag{font-size:8.5px; line-height:1; margin-top:1px; color:var(--accent);}
+  .stats{display:flex; gap:9px; margin-top:11px;}
+  .stat{flex:1; background:var(--card2); border-radius:11px; text-align:center; padding:10px 4px;}
+  .stat .n{font-size:21px; font-weight:800; color:var(--accent);}
+  .stat .l{font-size:11px; color:var(--muted);}
+
+  .daytab{display:flex; gap:7px; overflow-x:auto; padding-bottom:6px; margin-bottom:8px;}
+  .daytab button{flex:none; background:var(--card2); border:1px solid var(--line); color:var(--muted);
+    border-radius:999px; padding:6px 13px; font-size:13px; cursor:pointer; white-space:nowrap;}
+  .daytab button.on{background:#1d3b29; border-color:#2c5f3f; color:var(--accent); font-weight:600;}
+
+  .note{color:var(--muted); font-size:12.5px; background:var(--card2); border-radius:10px; padding:9px 11px; margin-top:8px;}
+  .warn{border-left:3px solid var(--orange); padding-left:9px;}
+  .hr{height:1px; background:var(--line); margin:11px 0;}
+  .editbar{display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;}
+  .secT{font-size:13px; color:var(--muted); font-weight:600; margin:14px 0 7px; letter-spacing:.5px;}
+  .toast{position:fixed; left:50%; bottom:86px; transform:translateX(-50%); background:#22c55e; color:#06220f;
+    padding:9px 18px; border-radius:999px; font-weight:700; font-size:14px; z-index:99; opacity:0; transition:opacity .25s; pointer-events:none;}
+  .toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="nav">
+  <button id="nav-today" onclick="go('today')"><span class="ico">🏋️</span>今日训练</button>
+  <button id="nav-plan" onclick="go('plan')"><span class="ico">📋</span>计划编辑</button>
+  <button id="nav-log" onclick="go('log')"><span class="ico">✅</span>打卡记录</button>
+  <button id="nav-set" onclick="go('set')"><span class="ico">⚙️</span>设置</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 默认计划（v3 五练版，根据对话评估重建，可在"计划编辑"里随意修改） ================= */
+const WD = ['周日','周一','周二','周三','周四','周五','周六'];
+function uid(){ return 'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+
+const DEFAULT_PLAN = {
+  version: 'v3 五练版',
+  days: [
+    { id:'d1', weekday:1, name:'第1天 · 下肢力量',
+      warmup:['开合跳 30秒','臀桥 ×15','弓步转体 每侧×5','猫驼式 ×8','腿摆动 每侧×10'],
+      exercises:[
+        {id:'d1e1', name:'杠铃深蹲', sets:4, reps:'6–8', weight:'80kg', loc:'深蹲架', tips:'杠放上斜方肌，髋膝同时下蹲，膝盖顺脚尖方向；蹲到大腿与地面平行以下；膝盖不要内扣。'},
+        {id:'d1e2', name:'罗马尼亚硬拉 RDL', sets:4, reps:'8–10', weight:'60kg', loc:'杠铃区', tips:'膝盖保持微屈不下蹲，髋向后推，杠贴大腿滑下；背全程挺平，下到腘绳肌明显拉伸即可，髋发力顶回。'},
+        {id:'d1e3', name:'保加利亚分腿蹲', sets:3, reps:'8–10/侧', weight:'12kg×2', loc:'哑铃区+凳', tips:'后脚搭凳，前腿垂直下蹲，上身正直；前膝对准脚尖。'},
+        {id:'d1e4', name:'单腿臀推', sets:3, reps:'10/侧', weight:'自重', loc:'平凳', tips:'上背靠凳，单腿顶髋到身体水平，顶峰夹臀，下巴微收。'},
+        {id:'d1e5', name:'站姿提踵', sets:3, reps:'15', weight:'20kg', loc:'史密斯/提踵机', tips:'底部充分下沉拉伸，踮到最高停1秒，慢放，做满幅度。'},
+        {id:'d1e6', name:'Pallof 抗旋转', sets:3, reps:'12/侧', weight:'10kg', loc:'绳索机', tips:'侧对绳索，双手推出至胸前，抵抗被转动的力，停2秒收回。'}
+      ],
+      cardio:'练后：20分钟坡度快走（坡度8–12，速度5–6）+ 下肢拉伸 5 分钟。今天不跑步。' },
+    { id:'d2', weekday:3, name:'第2天 · 上肢推 + 爆发',
+      warmup:['肩绕环 前后各×10','弹力带肩外旋 ×15','俯卧撑 ×10','胸椎旋转 每侧×5','开合跳 30秒'],
+      exercises:[
+        {id:'d2e1', name:'杠铃卧推', sets:4, reps:'5–8', weight:'80kg', loc:'卧推架', tips:'肩胛收紧下沉"焊"在凳上，双脚踩实；杠下放到乳头连线，肘约45–75°，别外张到90°。'},
+        {id:'d2e2', name:'借力推举 Push Press', sets:4, reps:'6', weight:'40kg', loc:'深蹲架', tips:'杠放锁骨位，微屈膝快速蹬伸借力把杠推过头；顶端杠在脚掌中段正上方；夹臀防腰部后仰。'},
+        {id:'d2e3', name:'双杠臂屈伸', sets:3, reps:'8–12', weight:'自重', loc:'双杠', tips:'身体略前倾练胸，下放到大臂与地面平行；肩不适别下太深。轻松完成就负重。'},
+        {id:'d2e4', name:'T型俯卧撑', sets:3, reps:'8/侧', weight:'自重', loc:'垫上', tips:'俯卧撑起后单臂撑地、身体侧转成T字；核心全程绷紧，抗旋转。'},
+        {id:'d2e5', name:'药球砸地', sets:4, reps:'10', weight:'8kg', loc:'功能区', tips:'高举过头全力砸向地面，全身发力，捡起重复；爆发动作，组间休息60–90秒。'},
+        {id:'d2e6', name:'死虫式', sets:3, reps:'10/侧', weight:'自重', loc:'垫上', tips:'仰卧，下背贴地，对侧手脚缓慢伸展再收回；腰不能离地。'}
+      ],
+      cardio:'练后：20分钟坡度快走 + 上肢拉伸。今天不跑步。' },
+    { id:'d3', weekday:5, name:'第3天 · 后链 + 拉',
+      warmup:['臀桥 ×15','超人式 ×10','弹力带划船 ×15','髋铰链空杆练习 ×10','开合跳 30秒'],
+      exercises:[
+        {id:'d3e1', name:'杠铃硬拉', sets:4, reps:'5', weight:'80kg', loc:'杠铃区', tips:'杠压脚掌中段贴近小腿；背全程挺直，核心绷紧，蹬地把杠"推离"地面，髋肩同时起；站直夹臀不过度后仰。'},
+        {id:'d3e2', name:'引体向上', sets:4, reps:'力竭(6–10)', weight:'自重', loc:'单杠', tips:'死悬开始，先沉肩收肩胛再拉，下巴过杠，控制慢放做满全程；轻松过10次就负重。'},
+        {id:'d3e3', name:'单腿RDL', sets:3, reps:'8/侧', weight:'12kg', loc:'哑铃区', tips:'单腿站立髋向后折，后腿与上身成一条线；先用轻重量学平衡。'},
+        {id:'d3e4', name:'杠铃臀推', sets:3, reps:'10–12', weight:'60kg', loc:'平凳+杠铃', tips:'上背靠凳杠压髋部（垫好），顶髋到身体水平，顶峰夹臀2秒。'},
+        {id:'d3e5', name:'单臂哑铃划船', sets:3, reps:'8–10/侧', weight:'22kg', loc:'哑铃区+凳', tips:'一手一膝撑凳背挺平，拉向髋部夹背慢放，不耸肩。'},
+        {id:'d3e6', name:'面拉 Face Pull', sets:3, reps:'12–15', weight:'15kg', loc:'绳索机', tips:'绳索调到脸的高度，往脸方向拉，肘抬高，到位外旋夹肩后束。'},
+        {id:'d3e7', name:'悬垂举腿', sets:3, reps:'12', weight:'自重', loc:'单杠', tips:'慢起慢落，靠骨盆后倾卷起抬腿，别靠摆动借力。'}
+      ],
+      cardio:'练后：20分钟坡度快走 + 后链拉伸。下背负荷大的一天，注意动作质量。' },
+    { id:'d4', weekday:6, name:'第4天 · 全身爆发 + 体能',
+      warmup:['开合跳 45秒','髋铰链徒手摆动 ×15','弓步跳 ×10','肩绕环 ×10','高抬腿 30秒'],
+      exercises:[
+        {id:'d4e1', name:'壶铃摆荡', sets:4, reps:'12', weight:'24kg', loc:'功能区', tips:'髋的爆发不是手臂抬！壶铃后勾后猛地伸髋夹臀甩到胸高，手臂放松只是"挂"着；背挺直。'},
+        {id:'d4e2', name:'跳箱', sets:4, reps:'5', weight:'低箱起', loc:'跳箱', tips:'摆臂蹬地跳上箱，轻落全脚掌；务必走下来，不要跳下来！从低箱开始。'},
+        {id:'d4e3', name:'土耳其起立', sets:3, reps:'3/侧', weight:'8kg', loc:'垫上', tips:'技术动作，先用轻壶铃逐步分解学习；眼睛全程看壶铃，每一步停稳再走下一步。'},
+        {id:'d4e4', name:'战绳', sets:4, reps:'30秒', weight:'—', loc:'功能区', tips:'微蹲核心绷紧，双臂交替/同时甩波浪，保持节奏到时间结束。'},
+        {id:'d4e5', name:'单边手提行走 Suitcase Carry', sets:3, reps:'20米/侧', weight:'24kg', loc:'哑铃区', tips:'单手提重物走直线，身体不许向一侧倾——抗侧屈核心。'},
+        {id:'d4e6', name:'波比跳', sets:3, reps:'10', weight:'自重', loc:'空地', tips:'俯卧撑+跳起连贯完成，保持节奏，落地缓冲。'}
+      ],
+      cardio:'练后：充分全身拉伸。今天动作强度高，不再加有氧。' },
+    { id:'d5', weekday:0, name:'第5天 · 综合 / 弹性日',
+      warmup:['开合跳 30秒','猫驼式 ×8','弓步转体 每侧×5','肩绕环 ×10','臀桥 ×12'],
+      exercises:[
+        {id:'d5e1', name:'高脚杯深蹲', sets:3, reps:'10', weight:'24kg', loc:'哑铃/壶铃区', tips:'壶铃抱胸前，肘在膝内侧下蹲，上身直立。'},
+        {id:'d5e2', name:'单臂哑铃推举', sets:3, reps:'8/侧', weight:'16kg', loc:'哑铃区', tips:'单手持铃在肩，核心绷紧防侧倾，直线推过头。'},
+        {id:'d5e3', name:'单臂哑铃划船', sets:3, reps:'8/侧', weight:'22kg', loc:'哑铃区+凳', tips:'背挺平拉向髋部，夹背慢放。'},
+        {id:'d5e4', name:'农夫行走', sets:3, reps:'20米', weight:'24kg×2', loc:'哑铃区', tips:'站直挺胸核心绷紧，稳步走不晃。'},
+        {id:'d5e5', name:'平板支撑', sets:3, reps:'45秒', weight:'自重', loc:'垫上', tips:'头—臀—脚跟一条直线，别塌腰别撅臀。'}
+      ],
+      cardio:'⚠️ 弹性日：前4周建议休息不练；第5周起体力好再加入。感觉疲劳就改成纯拉伸/活动度。' }
+  ],
+  restNote:'休息日（周二/周四）：早晨空腹慢跑 5 公里，或完全休息。',
+  coachTips:[
+    '热量缺口靠近 500 这一端，别为追缺口饿着练；蛋白质每天 160–180g。',
+    '主项每次 +2.5–5kg 递进，卡住就停在当前重量打磨动作质量。',
+    '第 4–5 周安排一周减载（重量减约 40%）。',
+    '判断吃没吃够：深蹲/硬拉/卧推重量明显下滑或总没精神 = 吃太少。',
+    '线条最终靠体脂：目标从 20–25% 降到 15% 左右。'
+  ]
+};
+
+/* ================= 状态 ================= */
+let plan = loadJSON('ftapp_plan', null) || JSON.parse(JSON.stringify(DEFAULT_PLAN));
+let logs = loadJSON('ftapp_logs', {});   // { '2026-06-11': {dayId, sets:{exId:[bool..]}, warm:[bool..], done:true, ts} }
+let view = 'today';
+let todaySel = null;      // 手动选择的训练日 id
+let calBase = new Date(); // 日历显示月份
+let editDayId = null;     // 计划编辑中展开的日
+let editExId = null;      // 正在编辑的动作 id
+
+function loadJSON(k, d){ try{ const v = localStorage.getItem(k); return v? JSON.parse(v): d; }catch(e){ return d; } }
+function savePlan(){ localStorage.setItem('ftapp_plan', JSON.stringify(plan)); }
+function saveLogs(){ localStorage.setItem('ftapp_logs', JSON.stringify(logs)); }
+function dstr(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function today(){ return dstr(new Date()); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600); }
+
+function dayByWeekday(wd){ return plan.days.find(d=>d.weekday===wd) || null; }
+function dayById(id){ return plan.days.find(d=>d.id===id); }
+function getLog(date){ if(!logs[date]) logs[date]={dayId:null, sets:{}, warm:[], done:false}; return logs[date]; }
+
+/* ================= 导航 ================= */
+function go(v){ view=v; render(); window.scrollTo(0,0); }
+
+function render(){
+  ['today','plan','log','set'].forEach(v=>{
+    document.getElementById('nav-'+v).classList.toggle('on', v===view);
+  });
+  const app = document.getElementById('app');
+  if(view==='today') app.innerHTML = rToday();
+  else if(view==='plan') app.innerHTML = rPlan();
+  else if(view==='log') app.innerHTML = rLog();
+  else app.innerHTML = rSet();
+}
+
+/* ================= 今日训练 ================= */
+function rToday(){
+  const now = new Date(), date = today(), wd = now.getDay();
+  const log = logs[date];
+  const sched = dayByWeekday(wd);
+  const selId = todaySel || (log && log.dayId) || (sched && sched.id) || null;
+  const day = selId ? dayById(selId) : null;
+
+  let h = `<h1>功能性训练 · ${esc(plan.version||'')}</h1>
+    <div class="sub">${now.getMonth()+1}月${now.getDate()}日 ${WD[wd]} · ${sched? '今天安排：'+esc(sched.name) : '今天是休息日'}</div>`;
+
+  // 训练日选择
+  h += `<div class="daytab">`;
+  plan.days.forEach(d=>{
+    h += `<button class="${d.id===selId?'on':''}" onclick="todaySel='${d.id}';render()">${esc(d.name.split('·')[0].trim())} ${WD[d.weekday]}</button>`;
+  });
+  h += `</div>`;
+
+  if(!day){
+    h += `<div class="card"><b>😌 今天休息</b><div class="note" style="margin-top:8px">${esc(plan.restNote)}</div>
+      <div class="note">想练的话，点上面任意一天即可开始。</div></div>`;
+    return h;
+  }
+
+  const l = getLog(date); if(l.dayId !== day.id){ /* 切换训练日不清记录，但 sets 以 exId 存储互不冲突 */ } l.dayId = day.id;
+
+  // 进度
+  let totSets=0, hitSets=0;
+  day.exercises.forEach(ex=>{ totSets+=ex.sets; (l.sets[ex.id]||[]).forEach(b=>{ if(b) hitSets++; }); });
+  const pct = totSets? Math.round(hitSets/totSets*100):0;
+
+  h += `<div class="card">
+    <div class="row"><b class="grow">${esc(day.name)}</b><span class="pill ${l.done?'green':''}">${l.done?'✅ 已打卡':'进度 '+pct+'%'}</span></div>
+    <div class="prog"><div style="width:${pct}%"></div></div>
+    <div class="sub" style="margin:4px 0 0">${hitSets}/${totSets} 组完成</div>
+  </div>`;
+
+  // 热身
+  h += `<div class="card"><b>🔥 今日热身（5分钟）</b>`;
+  day.warmup.forEach((w,i)=>{
+    const on = l.warm[i];
+    h += `<div class="chk ${on?'on':''}" onclick="tgWarm('${date}',${i})"><div class="box">${on?'✓':''}</div><span>${esc(w)}</span></div>`;
+  });
+  h += `</div>`;
+
+  // 动作
+  day.exercises.forEach(ex=>{
+    const arr = l.sets[ex.id]||[];
+    const all = arr.filter(Boolean).length === ex.sets && ex.sets>0;
+    h += `<div class="ex ${all?'done':''}">
+      <div class="row">
+        <div class="grow">
+          <div class="name">${all?'✅ ':''}${esc(ex.name)}</div>
+          <div class="meta">${ex.sets} 组 × ${esc(ex.reps)}　📍${esc(ex.loc||'')}</div>
+        </div>
+        <input class="wt" type="text" value="${esc(ex.weight)}" placeholder="重量"
+          onchange="setWt('${day.id}','${ex.id}',this.value)">
+      </div>
+      <div class="dots">`;
+    for(let i=0;i<ex.sets;i++){
+      h += `<div class="dot ${arr[i]?'on':''}" onclick="tgSet('${date}','${ex.id}',${i})">${arr[i]?'✓':(i+1)}</div>`;
+    }
+    h += `</div>
+      <button class="tipbtn" onclick="this.nextElementSibling.classList.toggle('show')">📖 动作要点</button>
+      <div class="tips">${esc(ex.tips)}</div>
+    </div>`;
+  });
+
+  // 有氧
+  h += `<div class="card"><b>🏃 练后安排</b><div class="note ${day.cardio.includes('⚠️')?'warn':''}">${esc(day.cardio)}</div></div>`;
+
+  // 打卡按钮
+  h += l.done
+    ? `<button class="big" onclick="undoDone('${date}')">已打卡 🎉（点击撤销）</button>`
+    : `<button class="big" onclick="doDone('${date}','${day.id}')">完成训练，打卡 ✅</button>`;
+  h += `<div class="sub" style="text-align:center;margin-top:8px">打卡会记入日历，勾选和重量自动保存</div>`;
+  return h;
+}
+
+function tgWarm(date,i){ const l=getLog(date); l.warm[i]=!l.warm[i]; saveLogs(); render(); }
+function tgSet(date,exId,i){ const l=getLog(date); if(!l.sets[exId]) l.sets[exId]=[]; l.sets[exId][i]=!l.sets[exId][i]; saveLogs(); render(); }
+function setWt(dayId,exId,v){ const ex=dayById(dayId).exercises.find(e=>e.id===exId); if(ex){ ex.weight=v.trim(); savePlan(); toast('重量已保存'); } }
+function doDone(date,dayId){ const l=getLog(date); l.done=true; l.dayId=dayId; l.ts=Date.now(); saveLogs(); toast('打卡成功 💪'); render(); }
+function undoDone(date){ const l=getLog(date); l.done=false; saveLogs(); render(); }
+
+/* ================= 计划编辑 ================= */
+function rPlan(){
+  let h = `<h1>计划编辑</h1><div class="sub">点开某一天可以修改、增删、排序动作，改完自动保存</div>`;
+  plan.days.forEach(day=>{
+    const open = editDayId===day.id;
+    h += `<div class="card">
+      <div class="row" onclick="editDayId=${open?'null':`'${day.id}'`};editExId=null;render()" style="cursor:pointer">
+        <b class="grow">${esc(day.name)}</b>
+        <span class="pill">${WD[day.weekday]}</span>
+        <span style="color:var(--muted)">${open?'▲':'▼'}</span>
+      </div>`;
+    if(open){
+      h += `<div class="hr"></div>
+        <label class="f">训练日名称</label>
+        <input type="text" style="width:100%" value="${esc(day.name)}" onchange="day_('${day.id}').name=this.value;savePlan()">
+        <label class="f">安排在星期几</label>
+        <select onchange="day_('${day.id}').weekday=+this.value;savePlan();render()">`;
+      for(let w=0;w<7;w++) h += `<option value="${w}" ${day.weekday===w?'selected':''}>${WD[w]}</option>`;
+      h += `</select>
+        <label class="f">热身（每行一项）</label>
+        <textarea rows="4" onchange="day_('${day.id}').warmup=this.value.split('\\n').map(s=>s.trim()).filter(Boolean);savePlan()">${esc(day.warmup.join('\n'))}</textarea>
+        <label class="f">练后安排</label>
+        <textarea rows="2" onchange="day_('${day.id}').cardio=this.value;savePlan()">${esc(day.cardio)}</textarea>
+        <div class="secT">动作列表</div>`;
+      day.exercises.forEach((ex,idx)=>{
+        if(editExId===ex.id){
+          h += rExForm(day, ex);
+        } else {
+          h += `<div class="ex"><div class="row">
+            <div class="grow">
+              <div class="name">${esc(ex.name)}</div>
+              <div class="meta">${ex.sets} 组 × ${esc(ex.reps)} · ${esc(ex.weight)} · 📍${esc(ex.loc||'')}</div>
+            </div>
+            <button class="mini" onclick="mvEx('${day.id}',${idx},-1)">↑</button>
+            <button class="mini" onclick="mvEx('${day.id}',${idx},1)">↓</button>
+            <button class="mini" onclick="editExId='${ex.id}';render()">✏️ 编辑</button>
+          </div></div>`;
+        }
+      });
+      h += `<div class="editbar">
+        <button class="ghost" onclick="addEx('${day.id}')">＋ 添加动作</button>
+        <button class="ghost danger" onclick="delDay('${day.id}')">删除这一天</button>
+      </div>`;
+    }
+    h += `</div>`;
+  });
+  h += `<button class="ghost" style="width:100%;padding:11px" onclick="addDay()">＋ 添加训练日</button>`;
+  return h;
+}
+function day_(id){ return dayById(id); }
+
+function rExForm(day, ex){
+  return `<div class="ex" style="border-color:var(--blue)">
+    <label class="f">动作名称</label>
+    <input type="text" style="width:100%" id="f-name" value="${esc(ex.name)}">
+    <div class="row" style="margin-top:4px">
+      <div class="grow"><label class="f">组数</label><input type="number" style="width:100%" id="f-sets" value="${ex.sets}" min="1" max="10"></div>
+      <div class="grow"><label class="f">次数</label><input type="text" style="width:100%" id="f-reps" value="${esc(ex.reps)}"></div>
+      <div class="grow"><label class="f">重量</label><input type="text" style="width:100%" id="f-wt" value="${esc(ex.weight)}"></div>
+    </div>
+    <label class="f">器械位置</label>
+    <input type="text" style="width:100%" id="f-loc" value="${esc(ex.loc||'')}">
+    <label class="f">动作要点</label>
+    <textarea rows="3" id="f-tips">${esc(ex.tips)}</textarea>
+    <div class="editbar">
+      <button class="ghost" style="background:var(--accent2);color:#06220f;border:none" onclick="saveEx('${day.id}','${ex.id}')">保存</button>
+      <button class="ghost" onclick="editExId=null;render()">取消</button>
+      <button class="ghost danger" onclick="delEx('${day.id}','${ex.id}')">删除动作</button>
+    </div>
+  </div>`;
+}
+function saveEx(dayId, exId){
+  const ex = dayById(dayId).exercises.find(e=>e.id===exId);
+  ex.name = document.getElementById('f-name').value.trim()||'未命名动作';
+  ex.sets = Math.max(1, +document.getElementById('f-sets').value||3);
+  ex.reps = document.getElementById('f-reps').value.trim();
+  ex.weight = document.getElementById('f-wt').value.trim();
+  ex.loc = document.getElementById('f-loc').value.trim();
+  ex.tips = document.getElementById('f-tips').value.trim();
+  editExId = null; savePlan(); toast('已保存'); render();
+}
+function addEx(dayId){
+  const ex = {id:uid(), name:'新动作', sets:3, reps:'10', weight:'', loc:'', tips:''};
+  dayById(dayId).exercises.push(ex); editExId = ex.id; savePlan(); render();
+}
+function delEx(dayId, exId){
+  if(!confirm('确定删除这个动作？')) return;
+  const d = dayById(dayId); d.exercises = d.exercises.filter(e=>e.id!==exId);
+  editExId = null; savePlan(); render();
+}
+function mvEx(dayId, idx, dir){
+  const a = dayById(dayId).exercises, j = idx+dir;
+  if(j<0||j>=a.length) return;
+  [a[idx],a[j]]=[a[j],a[idx]]; savePlan(); render();
+}
+function addDay(){
+  const d = {id:uid(), weekday:2, name:'新训练日', warmup:['开合跳 30秒'], exercises:[], cardio:'练后拉伸'};
+  plan.days.push(d); editDayId = d.id; savePlan(); render();
+}
+function delDay(id){
+  if(!confirm('确定删除这一天的全部内容？')) return;
+  plan.days = plan.days.filter(d=>d.id!==id); editDayId=null; savePlan(); render();
+}
+
+/* ================= 打卡记录 ================= */
+function rLog(){
+  const y = calBase.getFullYear(), m = calBase.getMonth();
+  const first = new Date(y,m,1), startWd = first.getDay(), dim = new Date(y,m+1,0).getDate();
+  const tstr = today();
+
+  // 统计
+  const all = Object.keys(logs).filter(k=>logs[k].done).sort();
+  const total = all.length;
+  const monthCnt = all.filter(k=>k.startsWith(`${y}-${String(m+1).padStart(2,'0')}`)).length;
+  // 本周（周一起）
+  const now = new Date(); const mon = new Date(now); mon.setDate(now.getDate()-((now.getDay()+6)%7)); mon.setHours(0,0,0,0);
+  const weekCnt = all.filter(k=>{ const d=new Date(k+'T00:00:00'); return d>=mon; }).length;
+
+  let h = `<h1>打卡记录</h1><div class="sub">绿色 = 已打卡的训练日</div>
+  <div class="stats">
+    <div class="stat"><div class="n">${weekCnt}</div><div class="l">本周 / 目标5</div></div>
+    <div class="stat"><div class="n">${monthCnt}</div><div class="l">本月打卡</div></div>
+    <div class="stat"><div class="n">${total}</div><div class="l">累计打卡</div></div>
+  </div>
+  <div class="card" style="margin-top:11px">
+    <div class="row">
+      <button class="mini" onclick="calBase=new Date(${y},${m-1},1);render()">◀</button>
+      <b class="grow" style="text-align:center">${y}年 ${m+1}月</b>
+      <button class="mini" onclick="calBase=new Date(${y},${m+1},1);render()">▶</button>
+    </div>
+    <div class="cal">`;
+  ['日','一','二','三','四','五','六'].forEach(w=> h+=`<div class="hd">${w}</div>`);
+  for(let i=0;i<startWd;i++) h+=`<div class="d blank"></div>`;
+  for(let d=1;d<=dim;d++){
+    const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const lg = logs[ds];
+    const hit = lg && lg.done;
+    const dayName = hit && lg.dayId && dayById(lg.dayId) ? dayById(lg.dayId).name.split('·')[0].trim().replace('第','D').replace('天','') : '';
+    h += `<div class="d ${hit?'hit':''} ${ds===tstr?'today':''}">${d}${hit?`<span class="tag">${esc(dayName)}</span>`:''}</div>`;
+  }
+  h += `</div></div>`;
+
+  // 教练提示
+  h += `<div class="card"><b>📌 教练提醒</b>`;
+  (plan.coachTips||[]).forEach(t=> h+=`<div class="note">${esc(t)}</div>`);
+  h += `<div class="note warn">${esc(plan.restNote)}</div></div>`;
+  return h;
+}
+
+/* ================= 设置 ================= */
+function rSet(){
+  return `<h1>设置</h1><div class="sub">数据都保存在本机浏览器里（localStorage）</div>
+  <div class="card"><b>📤 备份 / 迁移</b>
+    <div class="note">换手机或怕数据丢失时，导出 JSON 保存；在新设备导入即可恢复全部计划和打卡记录。</div>
+    <div class="editbar">
+      <button class="ghost" onclick="expData()">导出数据</button>
+      <button class="ghost" onclick="document.getElementById('impfile').click()">导入数据</button>
+      <input type="file" id="impfile" accept=".json" style="display:none" onchange="impData(this)">
+    </div>
+  </div>
+  <div class="card"><b>♻️ 重置</b>
+    <div class="editbar">
+      <button class="ghost" onclick="resetToday()">清空今天的勾选</button>
+      <button class="ghost danger" onclick="resetPlan()">恢复默认计划</button>
+      <button class="ghost danger" onclick="resetAll()">清空全部数据</button>
+    </div>
+  </div>
+  <div class="card"><b>📱 安装到手机主屏幕</b>
+    <div class="note">iPhone：Safari 打开本页 → 分享按钮 → "添加到主屏幕"。<br>
+    安卓：Chrome 打开本页 → 右上角菜单 → "添加到主屏幕"。<br>
+    之后就像 App 一样从桌面图标打开，离线也能用。</div>
+  </div>
+  <div class="card"><b>ℹ️ 关于</b>
+    <div class="note">功能性训练五练手册 · 基于你与 Claude 的训练计划评估对话生成。计划细节可在"计划编辑"里随时调整。</div>
+  </div>`;
+}
+function expData(){
+  const data = JSON.stringify({plan, logs}, null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '功能性训练备份_'+today()+'.json';
+  a.click();
+  toast('已导出');
+}
+function impData(input){
+  const f = input.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    try{
+      const d = JSON.parse(r.result);
+      if(d.plan) plan = d.plan;
+      if(d.logs) logs = d.logs;
+      savePlan(); saveLogs(); toast('导入成功'); render();
+    }catch(e){ alert('文件格式不对，导入失败'); }
+  };
+  r.readAsText(f);
+  input.value='';
+}
+function resetToday(){
+  const t = today();
+  if(logs[t]){ delete logs[t]; saveLogs(); toast('已清空今天'); render(); }
+}
+function resetPlan(){
+  if(!confirm('恢复默认计划？你对动作的修改会丢失（打卡记录保留）')) return;
+  plan = JSON.parse(JSON.stringify(DEFAULT_PLAN)); savePlan(); toast('已恢复默认'); render();
+}
+function resetAll(){
+  if(!confirm('确定清空全部计划和打卡记录？此操作不可恢复！')) return;
+  localStorage.removeItem('ftapp_plan'); localStorage.removeItem('ftapp_logs');
+  plan = JSON.parse(JSON.stringify(DEFAULT_PLAN)); logs = {}; render(); toast('已清空');
+}
+
+render();
+
+// PWA：注册离线缓存（file:// 打开时自动跳过）
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
